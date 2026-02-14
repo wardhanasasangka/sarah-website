@@ -1,0 +1,258 @@
+:root {
+  --bg-top: #fff6fa;
+  --bg-bottom: #eef9ff;
+  --ink: #334155;
+  --ink-strong: #1f2a44;
+  --card: #ffffff;
+  --line: #dbeafe;
+  --accent-pink: #ff8fb1;
+  --accent-blue: #74c0fc;
+  --accent-peach: #ffcc99;
+  --accent-green: #95d5b2;
+  --shadow: 0 10px 24px rgba(51, 65, 85, 0.12);
+  --radius-lg: 20px;
+  --radius-md: 14px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Nunito", sans-serif;
+  color: var(--ink);
+  background: linear-gradient(175deg, var(--bg-top), var(--bg-bottom));
+  overflow-x: hidden;
+}
+
+.bg-shape {
+  position: fixed;
+  z-index: -1;
+  border-radius: 999px;
+  filter: blur(2px);
+  opacity: 0.35;
+}
+
+.bg-shape--one {
+  width: 360px;
+  height: 360px;
+  top: -110px;
+  right: -120px;
+  background: radial-gradient(circle at 30% 30%, #ffd3e2, #ff9fbf);
+}
+
+.bg-shape--two {
+  width: 300px;
+  height: 300px;
+  left: -90px;
+  bottom: -110px;
+  background: radial-gradient(circle at 20% 30%, #d9f2ff, #8bd3ff);
+}
+
+.hero {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 3.5rem 1rem 1.8rem;
+  text-align: center;
+  animation: rise 0.6s ease-out;
+}
+
+.hero__kicker {
+  margin: 0;
+  color: #8a4fff;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+h1 {
+  margin: 0.35rem 0 0;
+  font-family: "Baloo 2", cursive;
+  font-size: clamp(2.1rem, 6vw, 4rem);
+  line-height: 1.05;
+  color: var(--ink-strong);
+}
+
+.hero__subtitle {
+  max-width: 680px;
+  margin: 0.7rem auto 1.1rem;
+  font-size: clamp(1.02rem, 2.5vw, 1.3rem);
+}
+
+.hero__badges {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: #fff;
+  box-shadow: var(--shadow);
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+.sections {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0.8rem 1rem 3rem;
+}
+
+.section {
+  margin-top: 1rem;
+  padding: 1rem;
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+.section__title {
+  margin: 0 0 0.85rem;
+  display: inline-flex;
+  gap: 0.45rem;
+  align-items: center;
+  font-family: "Baloo 2", cursive;
+  color: var(--ink-strong);
+  font-size: 1.6rem;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.9rem;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow);
+  padding: 0.95rem 0.95rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  animation: rise 0.45s ease-out both;
+}
+
+.card__title {
+  margin: 0;
+  font-weight: 800;
+  color: #21314f;
+}
+
+.card__meta {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #64748b;
+}
+
+.card__desc {
+  margin: 0;
+}
+
+.card__actions {
+  margin-top: auto;
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.btn {
+  appearance: none;
+  cursor: pointer;
+  text-decoration: none;
+  color: #1f2a44;
+  background: #f8fafc;
+  border: 1px solid #dbe7ff;
+  padding: 0.42rem 0.72rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn--inline {
+  font-family: "Nunito", sans-serif;
+}
+
+.card__embed {
+  margin-top: 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+  transition: max-height 240ms ease, opacity 240ms ease;
+}
+
+.card__embed.is-open {
+  max-height: 420px;
+  opacity: 1;
+}
+
+.card__iframe {
+  width: 100%;
+  min-height: 380px;
+  border: 0;
+  background: #fff;
+}
+
+.footer {
+  text-align: center;
+  padding: 0.6rem 1rem 2rem;
+  color: #64748b;
+  font-weight: 700;
+}
+
+.tone-writing .section__title {
+  color: #a93266;
+}
+
+.tone-reviews .section__title {
+  color: #8a4fff;
+}
+
+.tone-art .section__title {
+  color: #0d9488;
+}
+
+.tone-music .section__title {
+  color: #ea580c;
+}
+
+.tone-other .section__title {
+  color: #1d4ed8;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    padding-top: 2.5rem;
+  }
+
+  .section {
+    padding: 0.8rem;
+  }
+}

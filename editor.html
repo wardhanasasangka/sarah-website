@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sarah Website Editor</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: "Segoe UI", Arial, sans-serif;
+        background: #f7fafc;
+        color: #1f2937;
+      }
+      .wrap {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 1rem;
+      }
+      h1 {
+        margin: 0.2rem 0 0.4rem;
+      }
+      .muted {
+        color: #475569;
+      }
+      .panel {
+        background: #fff;
+        border: 1px solid #dbeafe;
+        border-radius: 12px;
+        padding: 0.9rem;
+        margin-top: 0.9rem;
+      }
+      .row {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+        gap: 0.65rem;
+        margin-top: 0.55rem;
+      }
+      label {
+        font-size: 0.9rem;
+        color: #334155;
+        font-weight: 600;
+      }
+      input,
+      select,
+      textarea,
+      button {
+        width: 100%;
+        border-radius: 8px;
+        border: 1px solid #cbd5e1;
+        padding: 0.5rem 0.55rem;
+        font: inherit;
+      }
+      textarea {
+        min-height: 68px;
+        resize: vertical;
+      }
+      .item {
+        border: 1px dashed #cbd5e1;
+        border-radius: 10px;
+        padding: 0.7rem;
+        margin-top: 0.7rem;
+      }
+      .actions {
+        display: flex;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+        margin-top: 0.8rem;
+      }
+      .actions button {
+        width: auto;
+        background: #f8fafc;
+        cursor: pointer;
+      }
+      .danger {
+        border-color: #fecaca;
+        color: #b91c1c;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>Sarah Website Editor</h1>
+      <p class="muted">
+        Update content with forms, then click Export and replace
+        <code>content/content.js</code>.
+      </p>
+      <div class="actions">
+        <button id="exportBtn">Export content.js</button>
+        <button id="copyBtn">Copy content.js</button>
+        <button id="addSectionBtn">Add Section</button>
+      </div>
+      <div id="app"></div>
+    </div>
+    <script src="content/content.js"></script>
+    <script src="editor.js"></script>
+  </body>
+</html>
